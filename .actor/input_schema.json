@@ -9,11 +9,7 @@
       "description": "Select one or more intelligence modes to run: 'form_d' (startup & private fundings via Form D / D/A XML), 'form_8k' (corporate material events with decoded 8-K item labels), or 'company_filings' (10-K, 10-Q, S-1, DEF 14A, Form 4, etc. by ticker/CIK).",
       "editor": "json",
       "default": ["form_d"],
-      "prefill": ["form_d"],
-      "items": {
-        "type": "string",
-        "enum": ["form_d", "form_8k", "company_filings"]
-      }
+      "prefill": ["form_d"]
     },
     "tickersOrCiks": {
       "title": "Tickers or CIKs",
