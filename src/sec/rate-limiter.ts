@@ -1,5 +1,5 @@
 export const DEFAULT_SEC_USER_AGENT =
-    'SecEdgarFilingsIntelligence/1.0 (open-source-research@sec-edgar-intelligence.dev)';
+    'SecEdgarFilingsIntelligence/1.0 (rin432826@gmail.com)';
 
 export interface RateLimiterOptions {
     /** Maximum requests per second. SEC Fair Access allows up to 10 req/s; we default to 6 req/s for safety. */
