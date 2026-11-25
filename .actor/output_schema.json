@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of SEC EDGAR Filings Intelligence",
+  "properties": {
+    "filings": {
+      "type": "string",
+      "title": "SEC EDGAR Structured Filings",
+      "description": "Structured Form D private fundings, 8-K material corporate events, and 10-K/10-Q/S-1 company filings.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Execution diagnostics, mode counts, rate-limit stats, and PPE billing summary saved to the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

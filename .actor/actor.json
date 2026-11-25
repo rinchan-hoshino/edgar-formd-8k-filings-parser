@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-filings-intelligence",
+  "title": "SEC EDGAR Filings Intelligence (Form D, 8-K, 10-K/10-Q)",
+  "description": "Extract structured startup Form D private fundings, 8-K material corporate events with decoded item labels, and 10-K/10-Q/S-1 company filings directly from official SEC EDGAR APIs.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

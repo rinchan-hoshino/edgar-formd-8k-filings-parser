@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "SEC EDGAR Filings Intelligence",
+      "transformation": {
+        "fields": [
+          "mode",
+          "formType",
+          "filingDate",
+          "issuerName",
+          "ticker",
+          "cik",
+          "industryGroupType",
+          "totalOfferingAmount",
+          "totalAmountSold",
+          "itemLabels",
+          "secFilingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "formType": { "label": "Form", "format": "text" },
+          "filingDate": { "label": "Filing Date", "format": "text" },
+          "issuerName": { "label": "Issuer / Company", "format": "text" },
+          "ticker": { "label": "Ticker", "format": "text" },
+          "cik": { "label": "CIK", "format": "text" },
+          "industryGroupType": { "label": "Industry", "format": "text" },
+          "totalOfferingAmount": { "label": "Offering ($)", "format": "text" },
+          "totalAmountSold": { "label": "Sold ($)", "format": "number" },
+          "itemLabels": { "label": "8-K Material Events", "format": "array" },
+          "secFilingUrl": { "label": "SEC Filing URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
