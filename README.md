@@ -1,45 +1,43 @@
-# SEC EDGAR Filings Intelligence (`Form D`, `8-K`, `10-K/10-Q`)
+# SEC EDGAR Form D & 8-K Filings Parser
 
-Extract structured, analysis-ready corporate disclosures directly from official U.S. SEC EDGAR JSON and XML APIs—with zero browser overhead, zero proxy cost, and built-in Fair Access rate limiting.
+Parse structured corporate disclosures directly from official U.S. SEC EDGAR JSON and XML APIs with zero browser overhead, zero proxy cost, and built-in Fair Access rate limiting.
 
-Designed for **VC fundraising radars**, **B2B sales trigger pipelines**, **quantitative research**, and **AI Agents / MCP workflows**.
+Built for VC fundraising trackers, B2B sales trigger pipelines, quantitative research, and AI Agent or MCP workflows.
 
 ## What This Actor Extracts
 
 ### 1. Startup & Private Fundings (`form_d`)
-Monitors newly filed SEC **Form D** and **Form D/A** private placement notices and parses each filing's official `primary_doc.xml` into clean JSON:
+Reads newly filed SEC **Form D** and **Form D/A** private placement notices and parses each filing's official `primary_doc.xml` into flat JSON:
 - **Issuer profile**: `issuerName`, `cik`, `entityType`, `yearOfIncorporation`, `jurisdictionOfInc`, `issuerCity`, `issuerState`, `industryGroupType`, `revenueRange`
 - **Capital raised**: `totalOfferingAmount`, `totalAmountSold`, `totalRemaining`, `minimumInvestmentAccepted`, `dateOfFirstSale`, `totalNumberAlreadyInvested`
 - **Security types & exemptions**: `isEquity`, `isDebt`, `isPooledInvestmentFund`, `federalExemptions`
-- **Leadership (Zero Personal PII)**: `relatedPersons` with public executive/director `name`, `roles` (`Executive Officer`, `Director`, `Promoter`), and `clarification`—residential street addresses, zip codes, and personal phone numbers are strictly stripped.
+- **Leadership (Zero Personal PII)**: `relatedPersons` with public executive/director `name`, `roles` (`Executive Officer`, `Director`, `Promoter`), and `clarification`. Residential street addresses, zip codes, and personal phone numbers are stripped by design.
 
 ### 2. Corporate Material Events (`form_8k`)
-Tracks real-time **Form 8-K** disclosures by ticker/CIK list or full-market keyword search:
-- Automatically decodes SEC Item codes into human- and LLM-readable labels (e.g., `Item 1.01: Entry into a Material Definitive Agreement`, `Item 2.01: Completion of Acquisition or Disposition of Assets`, `Item 5.02: Departure of Directors or Certain Officers...`, `Item 1.05: Material Cybersecurity Incidents`).
-- Optional `includeDocumentExcerpt: true` fetches the primary 8-K HTML and outputs a clean plain-text summary excerpt ready for downstream LLM pipelines.
+Tracks **Form 8-K** disclosures by ticker/CIK list or full-market keyword search:
+- Decodes SEC Item codes into readable labels (e.g., `Item 1.01: Entry into a Material Definitive Agreement`, `Item 2.01: Completion of Acquisition or Disposition of Assets`, `Item 5.02: Departure of Directors or Certain Officers`, `Item 1.05: Material Cybersecurity Incidents`).
+- Optional `includeDocumentExcerpt: true` fetches the primary 8-K HTML and outputs a plain-text excerpt ready for downstream LLM pipelines.
 
 ### 3. Company Filings Lookup (`company_filings`)
-Resolves any U.S. stock ticker (e.g., `NVDA`, `AAPL`) or CIK via SEC's official `company_tickers.json` and extracts structured filing metadata + direct SEC EDGAR document links for **`10-K`, `10-Q`, `8-K`, `S-1`, `DEF 14A`, `Form 4`**, or any other SEC form type.
+Resolves any U.S. stock ticker (e.g., `NVDA`, `AAPL`) or CIK via SEC's official `company_tickers.json` and extracts structured filing metadata and direct SEC EDGAR document URLs for **`10-K`, `10-Q`, `8-K`, `S-1`, `DEF 14A`, `Form 4`**, or any other SEC form type.
 
-## Quick Start (Zero-Config)
+## Quick Start
 
-Click **Start** with default settings to immediately extract the latest **20 technology startup Form D fundings** from the past 14 days.
-
-### Example Input — Combined VC & Public Company Intelligence
+Click **Start** with the prefilled input to pull recent technology Form D fundings alongside NVDA `10-K`/`10-Q`/`8-K` filings in a few seconds:
 
 ```json
 {
-  "modes": ["form_d", "form_8k", "company_filings"],
-  "tickersOrCiks": ["NVDA", "AAPL"],
+  "modes": ["form_d", "company_filings"],
+  "tickersOrCiks": ["NVDA"],
   "keyword": "technology",
   "formTypes": ["10-K", "10-Q", "8-K"],
   "daysBack": 30,
-  "maxResults": 30,
-  "includeDocumentExcerpt": true
+  "maxResults": 10,
+  "failOnEmpty": true
 }
 ```
 
-### Example Output — Form D Funding Record
+### Example Output: Form D Funding Record
 
 ```json
 {
@@ -81,7 +79,7 @@ Click **Start** with default settings to immediately extract the latest **20 tec
 }
 ```
 
-### Example Output — 8-K Material Event Record
+### Example Output: 8-K Material Event Record
 
 ```json
 {
@@ -111,13 +109,13 @@ Click **Start** with default settings to immediately extract the latest **20 tec
 
 ## AI Agent & MCP Integration
 
-This Actor returns strongly typed, flat JSON records ideal for **Apify MCP Server**, LangChain, CrewAI, and autonomous investment/sales agents:
+This Actor returns strongly typed, flat JSON records ready for **Apify MCP Server**, LangChain, CrewAI, and automated investment or sales agents:
 - Use `form_d` with `keyword: "AI"` and `states: ["CA", "NY"]` to feed newly funded startups directly into CRM enrichment workflows.
-- Use `form_8k` with `itemCodes: ["1.01", "2.01", "5.02"]` and `includeDocumentExcerpt: true` to alert analysts on M&A deals, material contracts, and C-suite executive changes.
-- Use `company_filings` with `tickersOrCiks` to retrieve canonical `10-K`/`10-Q` URLs for financial RAG pipelines.
+- Use `form_8k` with `itemCodes: ["1.01", "2.01", "5.02"]` and `includeDocumentExcerpt: true` to alert analysts on M&A deals, material contracts, and executive changes.
+- Use `company_filings` with `tickersOrCiks` to retrieve canonical `10-K` and `10-Q` URLs for financial RAG pipelines.
 
 ## SEC Fair Access & Compliance
 
-- **Built-in Rate Limiting**: Strictly throttles requests to `<= 6 req/s` (well within SEC EDGAR's 10 req/s Fair Access ceiling) with automatic exponential backoff on HTTP `429`/`5xx`.
+- **Built-in Rate Limiting**: Throttles requests to `<= 6 req/s` (within SEC EDGAR's 10 req/s Fair Access ceiling) with exponential backoff on HTTP `429` and `5xx`.
 - **Custom User-Agent**: Ships with a compliant default `User-Agent` and allows specifying your own organization/contact email via the `userAgent` input field.
-- **Zero Personal PII**: Extracts strictly public corporate disclosures; residential street addresses, zip codes, and personal phone numbers are excluded by design.
+- **Zero Personal PII**: Extracts public corporate disclosures only; residential street addresses, zip codes, and personal phone numbers are excluded.

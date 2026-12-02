@@ -1,23 +1,23 @@
 {
-  "title": "SEC EDGAR Filings Intelligence Input",
+  "title": "SEC EDGAR Form D & 8-K Filings Parser Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "modes": {
-      "title": "Intelligence Modes",
+      "title": "Filing Modes",
       "type": "array",
-      "description": "Select one or more intelligence modes to run: 'form_d' (startup & private fundings via Form D / D/A XML), 'form_8k' (corporate material events with decoded 8-K item labels), or 'company_filings' (10-K, 10-Q, S-1, DEF 14A, Form 4, etc. by ticker/CIK).",
+      "description": "Select one or more modes to run: 'form_d' (startup and private fundings via Form D / D/A XML), 'form_8k' (corporate material events with decoded 8-K item labels), or 'company_filings' (10-K, 10-Q, S-1, DEF 14A, Form 4, etc. by ticker or CIK).",
       "editor": "json",
-      "default": ["form_d"],
-      "prefill": ["form_d"]
+      "default": ["form_d", "company_filings"],
+      "prefill": ["form_d", "company_filings"]
     },
     "tickersOrCiks": {
       "title": "Tickers or CIKs",
       "type": "array",
-      "description": "Optional list of US stock tickers (e.g. 'NVDA', 'AAPL') or CIK numbers (e.g. '0000320193'). Required for 'company_filings' mode; optional for 'form_8k' (leave empty for full-market 8-K search).",
+      "description": "List of US stock tickers (e.g. 'NVDA', 'AAPL') or CIK numbers (e.g. '0000320193'). Required for 'company_filings' mode; optional for 'form_8k' (leave empty for full-market 8-K search).",
       "editor": "stringList",
-      "default": [],
-      "prefill": []
+      "default": ["NVDA"],
+      "prefill": ["NVDA"]
     },
     "keyword": {
       "title": "Keyword / Industry Filter",
@@ -39,7 +39,8 @@
       "type": "array",
       "description": "SEC form types to extract in 'company_filings' mode (e.g. ['10-K', '10-Q', '8-K', 'S-1', 'DEF 14A', '4']).",
       "editor": "stringList",
-      "default": ["10-K", "10-Q", "8-K"]
+      "default": ["10-K", "10-Q", "8-K"],
+      "prefill": ["10-K", "10-Q", "8-K"]
     },
     "itemCodes": {
       "title": "8-K Item Code Filter",
@@ -52,7 +53,8 @@
       "title": "Lookback Window (Days)",
       "type": "integer",
       "description": "Number of days back from today to search when startDate is not specified.",
-      "default": 14,
+      "default": 30,
+      "prefill": 30,
       "minimum": 1,
       "maximum": 365
     },
@@ -73,13 +75,14 @@
       "type": "integer",
       "description": "Maximum total number of filing records to extract across all selected modes.",
       "default": 20,
+      "prefill": 10,
       "minimum": 1,
       "maximum": 500
     },
     "includeDocumentExcerpt": {
       "title": "Include 8-K Document Excerpt",
       "type": "boolean",
-      "description": "When enabled in 'form_8k' mode, fetches the primary 8-K document and extracts a clean plain-text summary excerpt suitable for LLM / AI Agent analysis.",
+      "description": "When enabled in 'form_8k' mode, fetches the primary 8-K document and extracts a clean plain-text summary excerpt suitable for LLM and AI Agent analysis.",
       "default": false
     },
     "maxExcerptChars": {
@@ -100,7 +103,8 @@
       "title": "Fail On Empty",
       "type": "boolean",
       "description": "Fail the Actor run if 0 filings are extracted.",
-      "default": false
+      "default": true,
+      "prefill": true
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
-  "name": "sec-edgar-filings-intelligence",
-  "title": "SEC EDGAR Filings Intelligence (Form D, 8-K, 10-K/10-Q)",
-  "description": "Extract structured startup Form D private fundings, 8-K material corporate events with decoded item labels, and 10-K/10-Q/S-1 company filings directly from official SEC EDGAR APIs.",
-  "version": "1.0",
+  "name": "edgar-formd-8k-filings-parser",
+  "title": "SEC EDGAR Form D & 8-K Filings Parser",
+  "description": "Parse official SEC EDGAR Form D private placement XML, decoded Form 8-K material event items, and 10-K/10-Q company filings into flat JSON with built-in Fair Access rate limiting.",
+  "version": "1.1",
   "meta": {
     "templateId": "ts-empty"
   },
