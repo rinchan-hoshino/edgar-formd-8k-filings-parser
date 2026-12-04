@@ -1,5 +1,10 @@
 # SEC EDGAR Form D & 8-K Filings Parser
 
+[![Apify Actor](https://img.shields.io/badge/Apify_Store-edgar--formd--8k--filings--parser-00C853?logo=apify&logoColor=white)](https://apify.com/rinchan-hoshino/edgar-formd-8k-filings-parser)
+[![MCP Ready](https://img.shields.io/badge/MCP-Apify_MCP_Server-4F46E5)](https://mcp.apify.com/?tools=rinchan-hoshino/edgar-formd-8k-filings-parser)
+
+**Run on Apify Store:** [https://apify.com/rinchan-hoshino/edgar-formd-8k-filings-parser](https://apify.com/rinchan-hoshino/edgar-formd-8k-filings-parser)
+
 Parse structured corporate disclosures directly from official U.S. SEC EDGAR JSON and XML APIs with zero browser overhead, zero proxy cost, and built-in Fair Access rate limiting.
 
 Built for VC fundraising trackers, B2B sales trigger pipelines, quantitative research, and AI Agent or MCP workflows.
@@ -107,12 +112,53 @@ Click **Start** with the prefilled input to pull recent technology Form D fundin
 }
 ```
 
-## AI Agent & MCP Integration
+## AI Agent & Apify MCP Server
 
-This Actor returns strongly typed, flat JSON records ready for **Apify MCP Server**, LangChain, CrewAI, and automated investment or sales agents:
+This Actor returns strongly typed, flat JSON records ready for **Apify MCP Server**, Claude Desktop, Cursor, LangChain, CrewAI, and automated investment or sales agents:
 - Use `form_d` with `keyword: "AI"` and `states: ["CA", "NY"]` to feed newly funded startups directly into CRM enrichment workflows.
 - Use `form_8k` with `itemCodes: ["1.01", "2.01", "5.02"]` and `includeDocumentExcerpt: true` to alert analysts on M&A deals, material contracts, and executive changes.
 - Use `company_filings` with `tickersOrCiks` to retrieve canonical `10-K` and `10-Q` URLs for financial RAG pipelines.
+
+### Option 1: Hosted Remote MCP (`mcp.apify.com`)
+
+Add to `.cursor/mcp.json` or `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "sec-edgar-parser": {
+      "url": "https://mcp.apify.com/?tools=rinchan-hoshino/edgar-formd-8k-filings-parser",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+### Option 2: Local Stdio MCP (`@apify/actors-mcp-server`)
+
+```json
+{
+  "mcpServers": {
+    "sec-edgar-parser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--tools",
+        "rinchan-hoshino/edgar-formd-8k-filings-parser"
+      ],
+      "env": {
+        "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+Example agent prompt:
+> *"Call `edgar-formd-8k-filings-parser` in `form_d` and `form_8k` modes for the last 14 days to list newly funded AI startups in California alongside any Item 1.01 or 2.01 8-K material events for `NVDA` and `MSFT`."*
 
 ## SEC Fair Access & Compliance
 
