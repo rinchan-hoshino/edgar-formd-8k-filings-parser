@@ -1,0 +1,16 @@
+<svg
+  width="100"
+  height="100"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M 50 8 L 90 28 L 90 38 Q 82 56 90 74 L 90 90 L 10 90 L 10 74 Q 18 56 10 38 L 10 28 Z"
+    fill="#059669"
+  />
+  <!-- Classical Bauhaus SEC archive pediment + entablature lintel & 3 institutional pillars (16x 4x4px squares on 4n grid, merged seam-free path) -->
+  <path
+    d="M 36 36 H 64 V 40 H 36 Z M 36 48 H 40 V 60 H 36 Z M 48 48 H 52 V 60 H 48 Z M 60 48 H 64 V 60 H 60 Z"
+    fill="#FFFFFF"
+  />
+</svg>
