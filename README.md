@@ -160,6 +160,15 @@ Add to `.cursor/mcp.json` or `claude_desktop_config.json`:
 Example agent prompt:
 > *"Call `edgar-formd-8k-filings-parser` in `form_d` and `form_8k` modes for the last 14 days to list newly funded AI startups in California alongside any Item 1.01 or 2.01 8-K material events for `NVDA` and `MSFT`."*
 
+## Examples
+
+Runnable API & MCP snippets using `APIFY_TOKEN` from your environment are in [`examples/`](./examples/):
+
+- [`examples/run_actor.py`](./examples/run_actor.py) — Python stdlib (`urllib.request`)
+- [`examples/run-actor.mjs`](./examples/run-actor.mjs) — Node.js 20+ native `fetch`
+- [`examples/run-actor.sh`](./examples/run-actor.sh) — cURL
+- [`examples/mcp-config.json`](./examples/mcp-config.json) — Hosted `mcp.apify.com` client config
+
 ## SEC Fair Access & Compliance
 
 - **Built-in Rate Limiting**: Throttles requests to `<= 6 req/s` (within SEC EDGAR's 10 req/s Fair Access ceiling) with exponential backoff on HTTP `429` and `5xx`.

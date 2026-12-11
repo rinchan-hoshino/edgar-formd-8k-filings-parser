@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "edgar-formd-8k-filings-parser": {
+      "url": "https://mcp.apify.com/?tools=rinchan-hoshino/edgar-formd-8k-filings-parser",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
